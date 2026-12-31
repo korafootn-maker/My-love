@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إلى أغلى إنسان ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --gold: #d9b56d;
+    --light-gold: #f8e5b4;
+    --dark: #080909;
+    --panel: rgba(255,255,255,.045);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080909;
+    color: #f8f0df;
+    font-family: 'Cairo', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% 0%, #5c4622 0%, transparent 45%),
+        radial-gradient(ellipse at 0% 100%, #30200e 0%, transparent 40%),
+        radial-gradient(ellipse at 100% 100%, #251b0d 0%, transparent 40%);
+    z-index: -2;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 12px;
+    border: 1px solid rgba(217,181,109,.18);
+    pointer-events: none;
+    z-index: 10;
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: var(--light-gold);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--gold);
+    animation: sparkle 3s infinite alternate;
+}
+
+@keyframes sparkle {
+    from {opacity: .1; transform: scale(.5);}
+    to {opacity: 1; transform: scale(1.5);}
+}
+
+.page {
+    min-height: 100vh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+    animation: fade .9s ease;
+}
+
+.page.active {
+    display: flex;
+}
+
+@keyframes fade {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.container {
+    width: 100%;
+    max-width: 510px;
+    text-align: center;
+    padding: 38px 28px;
+    background: var(--panel);
+    border: 1px solid rgba(217,181,109,.35);
+    border-radius: 5px;
+    backdrop-filter: blur(18px);
+    box-shadow:
+        0 0 50px rgba(0,0,0,.5),
+        inset 0 0 30px rgba(217,181,109,.025);
+    position: relative;
+}
+
+.container::before,
+.container::after {
+    content: "✦";
+    position: absolute;
+    color: var(--gold);
+    font-size: 22px;
+}
+
+.container::before {
+    top: 12px;
+    right: 15px;
+}
+
+.container::after {
+    bottom: 12px;
+    left: 15px;
+}
+
+.brand {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 28px;
+}
+
+.ornament {
+    color: var(--gold);
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+h1 {
+    font-family: 'Amiri', serif;
+    font-size: 39px;
+    font-weight: 700;
+    color: var(--light-gold);
+    line-height: 1.7;
+}
+
+h2 {
+    color: var(--gold);
+    font-family: 'Amiri', serif;
+    font-size: 29px;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 2.3;
+    color: #e8dfce;
+}
+
+.gold {
+    color: var(--gold);
+}
+
+button {
+    background: linear-gradient(135deg,#f2d99e,#b58a42);
+    color: #17120a;
+    border: none;
+    padding: 13px 32px;
+    margin-top: 27px;
+    font-family: 'Cairo',sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .35s;
+    border-radius: 2px;
+    box-shadow: 0 5px 25px #c9a45b33;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px #d9b56d66;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    background: rgba(0,0,0,.4);
+    border: 1px solid #a9894e;
+    color: white;
+    text-align: center;
+    font-family: 'Cairo',sans-serif;
+    font-size: 17px;
+    outline: none;
+    border-radius: 2px;
+}
+
+input:focus {
+    border-color: var(--light-gold);
+    box-shadow: 0 0 15px #d9b56d33;
+}
+
+#error {
+    color: #e8a5a5;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.seal {
+    width: 105px;
+    height: 105px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    color: var(--gold);
+    box-shadow: 0 0 35px #d9b56d22;
+    animation: pulse 3s infinite;
+}
+
+@keyframes pulse {
+    50% {box-shadow: 0 0 45px #d9b56d55;}
+}
+
+.letter {
+    text-align: right;
+    padding: 20px;
+    margin-top: 20px;
+    border-right: 2px solid var(--gold);
+    background: rgba(217,181,109,.045);
+    line-height: 2.5;
+    font-size: 16px;
+}
+
+.letter p {
+    margin-bottom: 15px;
+}
+
+.music-card {
+    margin-top: 25px;
+    padding: 20px;
+    border: 1px solid #92733e;
+    background: #00000055;
+}
+
+.music-title {
+    color: var(--light-gold);
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.music-sub {
+    font-size: 13px;
+    color: #b9a77f;
+}
+
+iframe {
+    width: 100%;
+    height: 210px;
+    border: 1px solid #806333;
+    margin-top: 15px;
+}
+
+.final {
+    font-family: 'Amiri',serif;
+    color: var(--light-gold);
+    font-size: 32px;
+    margin-top: 20px;
+}
+
+.small {
+    color: #9e927a;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+@media(max-width:480px) {
+    .container {padding: 32px 20px;}
+    h1 {font-size: 32px;}
+    h2 {font-size: 26px;}
+    p {font-size: 15px;}
+    .letter {font-size: 15px;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<!-- الصفحة الأولى -->
+<section class="page active" id="page1">
+    <div class="container">
+
+        <div class="brand">A SPECIAL GIFT</div>
+
+        <div class="seal">♛</div>
+
+        <div class="ornament">✦ ━━━━━ ✦</div>
+
+        <h1>إلى شخصٍ<br>لا يشبه أحداً</h1>
+
+        <p>
+            هناك رسائل لا تُكتب للجميع،
+            وهناك أشخاص يستحقون أن تكون لهم حكاية مختلفة.
+        </p>
+
+        <div class="ornament">❖</div>
+
+        <p class="gold">هذه الحكاية كُتبت من أجلك...</p>
+
+        <button onclick="go(2)">ابدأ الحكاية</button>
+
+    </div>
+</section>
+
+<!-- صفحة كلمة السر -->
+<section class="page" id="page2">
+    <div class="container">
+
+        <div class="brand">THE SECRET GATE</div>
+
+        <div class="seal">🔐</div>
+
+        <h2>قبل أن تفتح الرسالة...</h2>
+
+        <p>
+            هناك كلمة صغيرة لا يعرفها إلا صاحب القلب المقصود.
+        </p>
+
+        <input type="password" id="password"
+        placeholder="اكتب كلمة السر">
+
+        <div id="error"></div>
+
+        <button onclick="check()">افتح عالمك الخاص</button>
+
+    </div>
+</section>
+
+<!-- صفحة الترحيب -->
+<section class="page" id="page3">
+    <div class="container">
+
+        <div class="brand">WELCOME TO MY HEART</div>
+
+        <div class="seal">♡</div>
+
+        <h1>أهلاً بك<br>يا أجمل أقداري</h1>
+
+        <p>
+            لو كان بإمكاني أن أختار شيئاً واحداً
+            من بين كل أشياء العالم،
+            لاخترت أن تبقى قريباً مني دائماً.
+        </p>
+
+        <div class="ornament">✦</div>
+
+        <button onclick="go(4)">هناك شيء أريد قوله</button>
+
+    </div>
+</section>
+
+<!-- الرسالة -->
+<section class="page" id="page4">
+    <div class="container">
+
+        <div class="brand">A LETTER FROM THE HEART</div>
+
+        <h2>إلى حبيبي ❤️</h2>
+
+        <div class="ornament">❖</div>
+
+        <div class="letter">
+
+            <p>
+                كل سنة وإنت حبيبي وأجمل أقداري ❤️
+            </p>
+
+            <p>
+                مع بداية سنة جديدة، بدعي ربنا تكون سنة خير وفرح عليك،
+                يحقق فيها كل أمانيك، ويبعد منك كل ضيق،
+                ويعوّض قلبك عن أي حاجة تعبتو.
+            </p>
+
+            <p>
+                بتمنى أشوفك دايماً مبسوط ومرتاح وناجح،
+                وبتمنى نعيش سوا سنين كتيرة مليانة حب وونس ورضا.
+            </p>
+
+            <p>
+                وجودك في حياتي من أجمل النعم البحمد ربنا عليها،
+                وأمنيتي إنك تفضل معاي في كل البدايات والسنين الجاية.
+            </p>
+
+            <p>
+                كل سنة وإنت حبيبي، وكل سنة وإنت أجمل حاجة في أيامي.
+                ربنا يخليك لي وما يحرمني منك ❤️🥹
+            </p>
+
+        </div>
+
+        <button onclick="go(5)">استمع إلى أغنيتنا</button>
+
+    </div>
+</section>
+
+<!-- صفحة الأغنية -->
+<section class="page" id="page5">
+    <div class="container">
+
+        <div class="brand">OUR SPECIAL SONG</div>
+
+        <div class="seal">♫</div>
+
+        <h2>أغنية تشبهنا</h2>
+
+        <p>
+            اخترت ليك أغنية تحمل إحساساً يشبه
+            وجودك في القلب...
+        </p>
+
+        <div class="music-card">
+
+            <div class="music-title">تملي معاك</div>
+
+            <div class="music-sub">عمرو دياب · أغنية الحب</div>
+
+            <div id="musicBox">
+                <button onclick="playMusic()">
+                    ▶ شغّل أغنيتنا
+                </button>
+            </div>
+
+        </div>
+
+        <p class="small">
+            بعض الأغاني لا نسمعها فقط... بل نشعر بها.
+        </p>
+
+        <button onclick="go(6)">واصل للنهاية</button>
+
+    </div>
+</section>
+
+<!-- صفحة الأمنيات -->
+<section class="page" id="page6">
+    <div class="container">
+
+        <div class="brand">MY WISH FOR YOU</div>
+
+        <div class="seal">✧</div>
+
+        <h2>أمنيتي ليك</h2>
+
+        <p>
+            أتمنى أن تحمل لك هذه السنة
+            أبواباً لم تكن تتوقع أن تُفتح،
+            وأحلاماً تتحول إلى واقع،
+            وأياماً لا تعرف الحزن.
+            <br><br>
+
+            أتمنى أن تظل ضحكتك حاضرة،
+            وقلبك مطمئناً،
+            وأن أكون دائماً جزءاً جميلاً من حكايتك.
+        </p>
+
+        <div class="ornament">✦ ━━━━━ ✦</div>
+
+        <button onclick="go(7)">آخر رسالة ❤️</button>
+
+    </div>
+</section>
+
+<!-- النهاية -->
+<section class="page" id="page7">
+    <div class="container">
+
+        <div class="brand">FOREVER & ALWAYS</div>
+
+        <div class="seal">♥</div>
+
+        <h1>أنت الحكاية<br>الأجمل</h1>
+
+        <div class="ornament">❖</div>
+
+        <p>
+            قد تتغير السنوات،
+            وتتبدل الأماكن،
+            وتتغير أشياء كثيرة...
+            <br><br>
+
+            لكن أتمنى أن يظل لك في قلبي
+            نفس المكان الذي لا يشبهه مكان.
+        </p>
+
+        <div class="final">
+            كل سنة وإنت حبيبي ❤️
+        </div>
+
+        <p class="small">
+            صُنعت بكل الحب... لتبقى ذكرى جميلة.
+        </p>
+
+        <button onclick="go(1)">عِش الحكاية من جديد ↺</button>
+
+    </div>
+</section>
+
+<script>
+
+// النجوم الذهبية
+const stars = document.getElementById("stars");
+
+for(let i=0; i<90; i++) {
+    let s = document.createElement("span");
+    s.className = "star";
+    s.style.left = Math.random()*100+"%";
+    s.style.top = Math.random()*100+"%";
+    s.style.animationDelay = Math.random()*4+"s";
+    s.style.animationDuration = (2+Math.random()*4)+"s";
+    stars.appendChild(s);
+}
+
+// التنقل بين الصفحات
+function go(number) {
+
+    document.querySelectorAll(".page").forEach(p=>{
+        p.classList.remove("active");
+    });
+
+    document.getElementById("page"+number).classList.add("active");
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// كلمة السر
+function check() {
+
+    let pass = document.getElementById("password").value;
+
+    if(pass === "حبيبي") {
+        document.getElementById("error").innerText = "";
+        go(3);
+    } else {
+        document.getElementById("error").innerText =
+        "هذه ليست الكلمة الصحيحة... حاول مرة أخرى ❤️";
+    }
+}
+
+// تشغيل الأغنية بعد الضغط
+function playMusic() {
+
+    document.getElementById("musicBox").innerHTML = `
+    <iframe
+    src="https://www.youtube.com/embed/EgmXTmj62ic?autoplay=1&rel=0"
+    title="Amr Diab - Tamally Maak"
+    allow="autoplay; encrypted-media; picture-in-picture"
+    allowfullscreen>
+    </iframe>
+    `;
+
+}
+
+// السماح بفتح الرسالة بزر Enter
+document.getElementById("password").addEventListener("keypress",function(e){
+    if(e.key==="Enter") check();
+});
+
+</script>
+
+</body>
+</html>
